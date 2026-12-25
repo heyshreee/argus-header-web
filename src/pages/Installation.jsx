@@ -27,7 +27,7 @@ export default function Installation() {
       <DocHeader
         eyebrow="Getting started · 01"
         title="Installation"
-        lead="Argus Header is a standard Python package. Install it from PyPI, verify the console command, and run the CLI from any directory. The published stable release is 0.8.0."
+        lead="Argus Header is a standard Python package. Install it from PyPI, verify the console command, and run the CLI from any directory. The published stable release is 1.2.0."
       />
 
       <DocTOC items={TOC} />
@@ -46,9 +46,9 @@ export default function Installation() {
           </div>
           <div>
             <span className="data-label">Runtime dependencies</span>
-            <strong>requests · rich · pyyaml</strong>
+            <strong>HTTPX · rich · pyyaml</strong>
             <p>
-              Installed automatically: <code>requests&gt;=2.32.0</code>,{' '}
+              Installed automatically: <code>httpx[http2]&gt;=0.28,&lt;1</code>,{' '}
               <code>rich&gt;=13.7.0</code>, <code>pyyaml&gt;=6.0.0</code>.
             </p>
           </div>
@@ -161,7 +161,7 @@ export default function Installation() {
           caption={`Expected output: ${VERIFY_OUTPUT}`}
         />
         <p>
-          This prints <code>Argus Header 0.8.0</code> for the current stable
+          This prints <code>Argus Header 1.2.0</code> for the current stable
           release. The short flag <code>-v</code> is the version flag, not a
           verbose mode.
         </p>
@@ -182,10 +182,7 @@ export default function Installation() {
 
       <DocSection id="from-source" title="Install from source" kicker="For development">
         <p>
-          Use a source checkout when you want to review the code, run the test
-          suite or work on a change. The upstream repository currently declares
-          the same <code>0.8.0</code> version that is published on PyPI, so a
-          source install and a wheel install behave identically.
+          Use a source checkout to run the test suite or work on a change. Check out the release tag to match the published package.
         </p>
         <CodeBlock
           code={`git clone ${LINKS.github}.git
@@ -233,11 +230,11 @@ python -m pip install -e .`}
           filename="pin the version"
         />
         <p>
-          The package follows a pre-1.0 version series. Read the{' '}
+          Before upgrading a pinned environment, read the{' '}
           <Link className="text-link" to="/changelog">
             changelog
           </Link>{' '}
-          before upgrading in automation, especially if you depend on report
+          especially if you depend on report
           fields or terminal output.
         </p>
       </DocSection>

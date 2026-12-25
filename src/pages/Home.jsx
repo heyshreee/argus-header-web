@@ -11,6 +11,8 @@ import {
   PRODUCT,
 } from '../data/site'
 
+const RULE_COUNT = CHECK_FAMILIES.reduce((sum, family) => sum + family.rules.length, 0)
+
 const ASCII = ` █████╗ ██████╗  ██████╗ ██╗   ██╗███████╗     ██████╗██╗     ██╗
 ██╔══██╗██╔══██╗██╔════╝ ██║   ██║██╔════╝    ██╔════╝██║     ██║
 ███████║██████╔╝██║  ███╗██║   ██║███████╗    ██║     ██║     ██║
@@ -84,9 +86,8 @@ export default function Home() {
             <span className="hero__gradient">terminal</span>.
           </h1>
           <p className="hero__lead">
-            Argus inspects HTTP responses for security headers, CORS
-            misconfigurations, information leakage, and cache-related issues.
-            One request. No agents. No account.
+            Check HTTP security headers, CORS and caching from your terminal.
+            Review saved reports and compare changes offline in the local dashboard.
           </p>
 
           <div className="hero__actions">
@@ -99,6 +100,10 @@ export default function Home() {
               <span aria-hidden="true">→</span> View Documentation
             </Link>
           </div>
+
+          <Link className="text-link" to="/docs/examples#dashboard">
+            {PRODUCT.versionLabel} · Review saved reports locally →
+          </Link>
 
           <div className="hero__terminal" id="sample">
             <Terminal
@@ -185,7 +190,7 @@ export default function Home() {
             </div>
             <p className="home-footnote">
               <span className="status-dot" aria-hidden="true" />
-              48 built-in rules · 9 configurable families · active response
+              {RULE_COUNT} built-in rules · 9 configurable families · active response
               analysis only
             </p>
           </div>
@@ -211,7 +216,7 @@ export default function Home() {
                   <span />
                 </span>
                 <span className="terminal__title">argus-header — rule families</span>
-                <span className="terminal__badge">48 RULES</span>
+                <span className="terminal__badge">{RULE_COUNT} RULES</span>
               </div>
               <div className="workflow-list">
                 {FAMILY_ROWS.map((family) => (
@@ -259,7 +264,7 @@ export default function Home() {
             </div>
             <p className="home-footnote">
               <span className="status-dot" aria-hidden="true" />
-              48 rules across the full catalogue · scores are a starting point,
+              {RULE_COUNT} rules across the full catalogue · scores are a starting point,
               not a security guarantee
             </p>
           </div>

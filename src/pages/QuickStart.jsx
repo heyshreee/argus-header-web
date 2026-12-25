@@ -74,7 +74,7 @@ export default function QuickStart() {
           code={`${INSTALL_COMMAND}\n${'argus-header --version'}`}
           language="bash"
           filename="install and verify"
-          caption="Expected version output: Argus Header 0.8.0"
+          caption="Expected version output: Argus Header 1.2.0"
         />
       </DocSection>
 
@@ -251,11 +251,9 @@ argus-header https://example.com --report report.html`}
           <code>--html</code> flag writes the older self-contained HTML report,
           while <code>--report</code> writes the newer styled HTML report.
         </p>
-        <Callout tone="warning" title="Pipe with care">
-          If you omit the filename for <code>--json</code> or{' '}
-          <code>--sarif</code>, the document is written to stdout alongside the
-          banner, summary and score panel. It is not valid JSON on its own.
-          Write a file and read the file in automation.
+        <Callout tone="info" title="Machine-readable output">
+          Omit the filename for <code>--json</code> or <code>--sarif</code> to
+          write one document to stdout. Choose one stdout format per command.
         </Callout>
         <CodeBlock
           code={`argus-header https://example.com --json report.json
@@ -294,8 +292,12 @@ python -c "import json; data=json.load(open('report.json')); print(data['score']
           <div>
             <code>1</code>
             <span>
-              Unexpected error, scan error, or a failed CI gate. Also returned
-              by a failed diff command.
+              Unexpected error, scan error or a failed gate.
+            </span>
+          </div>
+          <div>
+            <code>2</code>
+            <span>Invalid configuration, invalid comparison or comparison output error.
             </span>
           </div>
           <div>
@@ -314,7 +316,7 @@ python -c "import json; data=json.load(open('report.json')); print(data['score']
       <DocSection id="errors" title="Common errors" kicker="Troubleshooting">
         <div className="table-wrap">
           <table>
-            <caption>Error messages come from the 0.8.0 requester.</caption>
+            <caption>Troubleshooting request failures.</caption>
             <thead>
               <tr>
                 <th scope="col">Message or symptom</th>
@@ -375,12 +377,8 @@ python -c "import json; data=json.load(open('report.json')); print(data['score']
           </table>
         </div>
         <p>
-          Use <code>--verbose</code> only after reading the{' '}
-          <Link className="text-link" to="/docs/cli-reference#behavior">
-            behavior notes
-          </Link>
-          : in 0.8.0 it is accepted but does not add a detailed report to the
-          deep-scan output.
+          Use <code>--score</code> for category points and <code>--verbose</code>
+          {' '}for request details. Check response headers for sensitive values before sharing.
         </p>
       </DocSection>
 

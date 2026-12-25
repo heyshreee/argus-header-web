@@ -9,6 +9,8 @@
  * clipboard interactions, mobile navigation and WCAG rules with axe-core.
  */
 
+import { RELEASES } from '../src/data/changelog.js'
+import { PRODUCT } from '../src/data/site.js'
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
 import {
@@ -132,6 +134,19 @@ async function browserChecks(baseUrl) {
       const response = await page.goto(`${baseUrl}${route}`, { waitUntil: 'load' })
       assert(response?.status() === 200, `expected HTTP 200, got ${response?.status()}`)
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 10000 })
+
+      const mainText = await page.locator('main').innerText()
+      const expected = {
+        '/': [PRODUCT.versionLabel, 'Review saved reports locally'],
+        '/docs/installation': [`argus-header==${PRODUCT.version}`],
+        '/docs/cli-reference': ['check-config', '--fail-on-new', '--max-score-drop'],
+        '/docs/examples': ['argus-header --web', 'Download comparison'],
+        '/changelog': [`Latest stable ${PRODUCT.versionLabel}`, `${RELEASES.length} published releases`],
+      }
+      for (const phrase of expected[route] ?? []) {
+        assert(mainText.includes(phrase), `Missing release content: ${phrase}`)
+      }
+      assert(!/0[.]9[.]0 is planned|parser-only flag|last target overwrites/i.test(mainText), 'Obsolete guidance')
 
       const data = await page.evaluate(() => ({
         title: document.title,

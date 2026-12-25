@@ -10,6 +10,7 @@ const TOC = [
   { href: '#request-control', label: 'Timeouts and redirects' },
   { href: '#multiple', label: 'Multiple targets' },
   { href: '#reports', label: 'Report exports' },
+  { href: '#dashboard', label: 'Local dashboard' },
   { href: '#read-json', label: 'Read a JSON report' },
   { href: '#config', label: 'Configuration' },
   { href: '#ci', label: 'CI gate' },
@@ -35,7 +36,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Argus Header
-        run: python -m pip install argus-header==0.8.0
+        run: python -m pip install argus-header==1.2.0
 
       - name: Scan an authorized staging target
         env:
@@ -62,7 +63,7 @@ steps:
     with:
       python-version: "3.12"
 
-  - run: python -m pip install argus-header==0.8.0
+  - run: python -m pip install argus-header==1.2.0
 
   - name: Write SARIF
     env:
@@ -82,7 +83,7 @@ export default function Examples() {
       <DocHeader
         eyebrow="Guides · recipes"
         title="Examples"
-        lead="Copy-ready commands for the published 0.8.0 CLI. Every example uses an authorized target placeholder; replace it with a system you own or have permission to assess."
+        lead="Copy-ready commands for the published 1.2.0 CLI. Every example uses an authorized target placeholder; replace it with a system you own or have permission to assess."
       />
 
       <DocTOC items={TOC} />
@@ -152,11 +153,26 @@ argus-header https://example.com --method HEAD --timeout 5`}
           language="bash"
           filename="parallel scan"
         />
-        <Callout tone="danger" title="One output file for all targets">
-          In 0.8.0, export options receive the same filename for every target in
-          a batch. Each report overwrites the previous one, so the last target
-          wins. For per-target files, run separate commands with separate
-          filenames. Do not assume a batch export contains every result.
+        <Callout tone="info" title="Keep a batch together">
+          Redirect JSON stdout to save a single array for comparison. With a filename,
+          <code> --json scan.json</code> creates scan-1.json, scan-2.json and so on.
+        </Callout>
+        <CodeBlock code="argus-header https://example.com https://example.org --json > before.json" language="bash" filename="batch export" />
+      </DocSection>
+
+      <DocSection id="dashboard" title="Review saved reports locally" kicker="Local dashboard">
+        <p>Install or upgrade Argus Header in your virtual environment, then start the dashboard.</p>
+        <CodeBlock code={`python -m pip install --upgrade argus-header
+argus-header --web`} language="bash" filename="start locally" />
+        <ol className="doc-list">
+          <li>Choose <strong>Open report</strong> and select a successful JSON scan or batch up to 5 MiB per file. Pick a target to see its recorded score.</li>
+          <li>Filter by severity and category or search for a rule ID or title. Totals and exports still include every finding.</li>
+          <li>Choose <strong>Compare reports</strong> and select baseline and current files. Review score changes, new and resolved findings, and added or removed targets.</li>
+          <li>Select <strong>Download comparison</strong> for the complete JSON result.</li>
+        </ol>
+        <Callout tone="info" title="Keep reports on your computer">
+          Saved reports stay in memory. Opening them makes no requests to recorded targets.
+          Choose <strong>Clear</strong> to reset the session or press Ctrl+C in the terminal to stop the server.
         </Callout>
       </DocSection>
 
@@ -182,7 +198,7 @@ argus-header https://example.com --method HEAD --timeout 5`}
           <article>
             <span className="data-label">JSON</span>
             <h3>Automation</h3>
-            <p>Canonical schema 0.8. Parse the file, not mixed stdout.</p>
+            <p>Canonical schema 0.8. Read one object or a batch array.</p>
             <code>--json report.json</code>
           </article>
           <article>
@@ -252,10 +268,7 @@ for finding in report["findings"]:
           </div>
         </div>
         <Callout tone="warning" title="Schema stability">
-          0.8.0 is pre-1.0. Pin the release in automation and check the
-          changelog before changing the major schema assumptions. The JSON
-          report also contains a <code>config</code> block when a configuration
-          file was loaded.
+          Pin the package in automation and check the schema version before reading report fields.
         </Callout>
       </DocSection>
 
@@ -279,8 +292,8 @@ for finding in report["findings"]:
           The policy block sets <code>fail_on: medium</code> and{' '}
           <code>minimum_score: 75</code>, so CI mode is active even without a
           CLI flag. The example.com scan (score 71, two HIGH findings) would
-          exit 1. Use <code>policy.fail_on: none</code> if you only want request
-          and rules settings.
+          exit 1. To use only request and rule settings, set <code>fail_on: none</code>
+          and omit <code>minimum_score</code> from the policy.
         </Callout>
         <p>
           Disabling <code>cross_origin</code> and <code>permissions</code>{' '}
@@ -350,22 +363,16 @@ argus-header diff before.json after.json`}
           filename="baseline and compare"
         />
         <p>
-          The diff output reports the score change and the fixed and new
-          findings. A successful comparison exits 0 regardless of whether the
-          posture improved, so capture the printed output or parse the
-          underlying reports if you need automation logic.
+          A valid comparison exits 0 by default. This example fails with exit 1
+          for any new HIGH or CRITICAL finding or a drop of more than five points
+          on any target. A drop from 90 to 85 passes the score check.
         </p>
-        <div className="diff-example">
-          <span className="data-label">Example output · same report compared twice</span>
-          <pre><code>{`╭─ ARGUS SECURITY DIFF ──────────────────╮
-│ Score                                  │
-│   Before: 71                           │
-│   After:  71                           │
-│   Change: +0                           │
-│                                        │
-│ Security posture: UNCHANGED            │
-╰────────────────────────────────────────╯`}</code></pre>
-        </div>
+        <CodeBlock
+          code="argus-header diff before.json after.json --fail-on-new high --max-score-drop 5 --json changes.json"
+          language="bash"
+          filename="compare in CI"
+          caption="Gated batches require identical target sets. Invalid input or an output error returns 2."
+        />
         <p>
           For a real comparison, keep the two reports from the same target and
           the same config. A different rule set or different response can

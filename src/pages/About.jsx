@@ -188,12 +188,11 @@ export default function About() {
                 </p>
               </div>
               <div>
-                <span>Next</span>
-                <strong>0.9.0 is planned</strong>
+                <span>December 2026</span>
+                <strong>Local report review</strong>
                 <p>
-                  The upstream roadmap lists 0.9.0 as the next release. There is
-                  no tag or PyPI publication, so this site does not present it as
-                  available.
+                  Releases 0.9.0 through 1.2.0 added reliable batch exports,
+                  transport details, comparison gates and a local dashboard for saved reports.
                 </p>
               </div>
             </div>
@@ -258,7 +257,7 @@ export default function About() {
             <span className="data-label">Dependencies</span>
             <h2>Runtime</h2>
             <ul className="about-deps">
-              <li><code>requests&gt;=2.32.0</code></li>
+              <li><code>httpx[http2]&gt;=0.28,&lt;1</code></li>
               <li><code>rich&gt;=13.7.0</code></li>
               <li><code>pyyaml&gt;=6.0.0</code></li>
             </ul>

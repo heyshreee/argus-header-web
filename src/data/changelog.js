@@ -1,19 +1,36 @@
-/*
- * Release history verified from:
- * - GitHub releases (published timestamps)
- * - PyPI upload timestamps
- * - CHANGELOG.md at tag v0.8.0
- * - README roadmap and repository tags
- *
- * The 0.8.0 CHANGELOG entry is dated 2026-09-03 in the repository; the
- * GitHub release and PyPI upload happened on 2026-09-20. Both dates are shown
- * rather than silently choosing one.
- */
+function release(version, summary, { added = [], changed = [], fixed = [] }) {
+  return {
+    version, summary, added, changed, fixed, security: [],
+    published: '25 December 2026',
+    status: 'Published',
+    tagUrl: `https://github.com/heyshreee/argus-header/releases/tag/v${version}`,
+    pypiUrl: `https://pypi.org/project/argus-header/${version}/`,
+  }
+}
 
 export const RELEASES = [
+  release('1.2.0', 'Review saved reports in the local dashboard and check configuration before a scan.', {
+    added: [
+      'Open a single JSON report or a batch. Filter by severity, category, rule ID or title while keeping the original totals.',
+      'Compare two files offline and download the full comparison as JSON.',
+      'Validate settings with check-config [FILE]. Invalid configuration stops the scan with exit code 2.',
+    ],
+    changed: ['Scans show a compact score. Use --score for the breakdown and --verbose for request details.'],
+  }),
+  release('1.1.0', 'Compare batches offline and fail CI on regressions.', {
+    added: ['Export comparisons with diff --json and see added and removed targets.', 'Set --fail-on-new or --max-score-drop to enforce a baseline.'],
+    changed: ['Duplicate findings count individually. Invalid comparisons exit 2.'],
+  }),
+  release('1.0.0', 'Launch the local browser dashboard with argus-header --web.', {
+    added: ['Inspect the HTTP version, TLS session and certificate validity.', 'Check CORS origins, credential directives and exposed response headers.'],
+    changed: ['HTTPX adds HTTP/2 support. Refresh dependencies for source installations.'],
+  }),
+  release('0.9.0', 'Make batch exports and automated checks predictable.', {
+    fixed: ['Explicit request flags override configuration defaults.', 'Disable severity checks with --fail-on none and enforce score thresholds independently.', 'Number exported files by target and emit one JSON or SARIF document on stdout.'],
+  }),
   {
     version: '0.8.0',
-    status: 'Latest stable',
+    status: 'Published',
     published: '20 September 2026',
     changelogDate: '3 September 2026',
     pypi: true,
@@ -165,18 +182,3 @@ export const RELEASES = [
     note: '',
   },
 ]
-
-export const UNRELEASED = {
-  version: '0.9.0',
-  status: 'Planned',
-  source:
-    'The next planned release, listed in the upstream README roadmap, docs/MVP.md and docs/DOCUMENTATION.md. No branch of the upstream repository declares a 0.9.0 version string, and there is no v0.9.0 tag, GitHub release or PyPI publication.',
-  planned: [
-    'TLS inspection.',
-    'Certificate analysis.',
-    'HTTP/2 detection.',
-    'Advanced CORS analysis.',
-  ],
-  note:
-    'These items are listed in the upstream README roadmap. They are not implemented claims on this website and should not be treated as available in 0.8.0.',
-}

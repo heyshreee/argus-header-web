@@ -10,7 +10,7 @@ const STEPS = [
   {
     number: '02',
     label: 'Request',
-    detail: 'requests.Session with GET or HEAD, optional redirects and up to three retries on transient failures.',
+    detail: 'HTTPX with GET or HEAD, optional redirects and up to three retries on transient failures.',
     icon: 'terminal',
   },
   {
@@ -72,7 +72,7 @@ export default function ArchitectureFlow() {
             <li>Browser rendering or JavaScript execution</li>
             <li>Crawling, authenticated sessions or asset discovery</li>
             <li>Active exploitation or proof-of-concept payloads</li>
-            <li>TLS certificates, HTTP/2 detection or full pentesting</li>
+            <li>Exhaustive TLS audits or full pentesting</li>
             <li>A guarantee that a site is secure</li>
           </ul>
         </div>

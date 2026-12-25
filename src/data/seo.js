@@ -19,7 +19,7 @@ export const PAGE_META = {
   '/docs': {
     title: 'Documentation — Argus Header',
     description:
-      'Install Argus Header, run your first HTTP security header scan, and learn how findings, scores, exports and CI gates work in the v0.8.0 CLI.',
+      'Install Argus Header, run your first HTTP security header scan, and learn how findings, scores, exports and CI gates work in the v1.2.0 CLI.',
     path: '/docs',
   },
   '/docs/installation': {
@@ -37,25 +37,25 @@ export const PAGE_META = {
   '/docs/cli-reference': {
     title: 'CLI reference — Argus Header Docs',
     description:
-      'Complete reference for the argus-header 0.8.0 command line: methods, timeouts, redirects, parallel scans, JSON, SARIF, Markdown, HTML, config and CI gates.',
+      'Complete reference for the argus-header 1.2.0 command line: methods, timeouts, redirects, parallel scans, JSON, SARIF, Markdown, HTML, config and CI gates.',
     path: '/docs/cli-reference',
   },
   '/docs/security-checks': {
     title: 'Security checks — Argus Header Docs',
     description:
-      'Every rule family and rule ID in Argus Header 0.8.0: CSP, HSTS, CORS, cookies, Cache-Control, cross-origin policies, referrer, permissions and base headers.',
+      'Every rule family and rule ID in Argus Header 1.2.0: CSP, HSTS, CORS, cookies, Cache-Control, cross-origin policies, referrer, permissions and base headers.',
     path: '/docs/security-checks',
   },
   '/docs/examples': {
     title: 'Examples — Argus Header Docs',
     description:
-      'Copyable Argus Header examples for basic scans, HEAD requests, parallel targets, JSON and SARIF exports, CI gates, YAML configuration and report diffs.',
+      'Open saved Argus reports in the local dashboard, compare batches offline and use copyable commands for exports, configuration and CI gates.',
     path: '/docs/examples',
   },
   '/changelog': {
     title: 'Changelog — Argus Header',
     description:
-      'Release history for Argus Header, from the first public beta to v0.8.0. See what shipped on PyPI and what is planned next.',
+      'Release history for Argus Header, from the first public beta to v1.2.0. Explore dashboard review, offline comparisons and CLI updates.',
     path: '/changelog',
   },
   '/contributing': {

@@ -357,6 +357,8 @@ async function browserChecks(baseUrl) {
 
   await check('skip link moves focus to main', async () => {
     await page.goto(`${baseUrl}/`, { waitUntil: 'load' })
+    // The static shell can finish loading before React mounts the first link.
+    await page.locator('a.skip-link[href="#main"]').waitFor({ state: 'visible' })
     await page.keyboard.press('Tab')
     const firstFocus = await page.evaluate(() => ({
       className: document.activeElement?.className,

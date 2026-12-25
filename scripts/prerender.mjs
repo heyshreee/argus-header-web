@@ -15,6 +15,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import {
   DEFAULT_SITE_URL,
   NOT_FOUND_META,
@@ -25,6 +26,12 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
 const dist = path.join(root, 'dist')
+
+// The largest mark is 240 CSS pixels wide. Keep a 2x copy in the static build.
+await sharp(path.join(root, 'public', 'argus-logo.png'))
+  .resize({ width: 480, withoutEnlargement: true })
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(dist, 'argus-logo.png'))
 
 const siteUrl = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 

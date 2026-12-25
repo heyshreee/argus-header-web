@@ -357,6 +357,8 @@ async function browserChecks(baseUrl) {
 
   await check('skip link moves focus to main', async () => {
     await page.goto(`${baseUrl}/`, { waitUntil: 'load' })
+    // The static shell can finish loading before React mounts the first link.
+    await page.locator('a.skip-link[href="#main"]').waitFor({ state: 'visible' })
     await page.keyboard.press('Tab')
     const firstFocus = await page.evaluate(() => ({
       className: document.activeElement?.className,
@@ -591,7 +593,10 @@ async function browserChecks(baseUrl) {
     assert(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'manifest icons missing')
   })
 
-  for (const asset of ['/favicon.svg', '/apple-touch-icon.png', '/icon-512.png', '/og-image.png']) {
+  for (const asset of [
+    '/argus-logo.png', '/favicon.ico', '/favicon.png', '/favicon.svg',
+    '/apple-touch-icon.png', '/icon-512.png', '/og-image.png',
+  ]) {
     await check(`${asset} is served`, async () => {
       const response = await fetch(`${baseUrl}${asset}`)
       assert(response.status === 200, `returned ${response.status}`)

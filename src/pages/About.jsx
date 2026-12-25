@@ -56,7 +56,7 @@ export default function About() {
           </div>
         </div>
         <div className="about-hero__mark" aria-hidden="true">
-          <VectorMark />
+          <img src="/argus-logo.png" alt="" width="240" height="135" className="about-hero__logo" />
           <span>ARGUS<br />HEADER</span>
         </div>
       </header>
@@ -277,22 +277,5 @@ export default function About() {
         </aside>
       </div>
     </div>
-  )
-}
-
-function VectorMark() {
-  return (
-    <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
-      <circle cx="80" cy="80" r="66" stroke="currentColor" strokeOpacity=".2" />
-      <circle cx="80" cy="80" r="48" stroke="currentColor" strokeOpacity=".35" />
-      <path
-        d="M20 80c18-27 102-27 120 0-18 27-102 27-120 0Z"
-        stroke="#22C55E"
-        strokeWidth="2"
-      />
-      <circle cx="80" cy="80" r="15" fill="#22C55E" fillOpacity=".12" stroke="#22C55E" strokeWidth="2" />
-      <circle cx="80" cy="80" r="5" fill="#22C55E" />
-      <path d="M80 8v20M80 132v20M8 80h20M132 80h20" stroke="#9CA3AF" strokeWidth="2" />
-    </svg>
   )
 }

@@ -103,6 +103,7 @@
   height: 30px;
   flex: 0 0 auto;
   object-fit: contain;
+  filter: brightness(2.5);
   transition: opacity var(--t-fast);
 }
 

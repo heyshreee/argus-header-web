@@ -56,7 +56,7 @@ export default function About() {
           </div>
         </div>
         <div className="about-hero__mark" aria-hidden="true">
-          <img src="/argus-logo.png" alt="" className="about-hero__logo" />
+          <img src="/argus-logo.png" alt="" width="240" height="135" className="about-hero__logo" />
           <span>ARGUS<br />HEADER</span>
         </div>
       </header>

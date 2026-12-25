@@ -591,7 +591,10 @@ async function browserChecks(baseUrl) {
     assert(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'manifest icons missing')
   })
 
-  for (const asset of ['/favicon.svg', '/apple-touch-icon.png', '/icon-512.png', '/og-image.png']) {
+  for (const asset of [
+    '/argus-logo.png', '/favicon.ico', '/favicon.png', '/favicon.svg',
+    '/apple-touch-icon.png', '/icon-512.png', '/og-image.png',
+  ]) {
     await check(`${asset} is served`, async () => {
       const response = await fetch(`${baseUrl}${asset}`)
       assert(response.status === 200, `returned ${response.status}`)

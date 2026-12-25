@@ -74,7 +74,7 @@ export default function QuickStart() {
           code={`${INSTALL_COMMAND}\n${'argus-header --version'}`}
           language="bash"
           filename="install and verify"
-          caption="Expected version output: Argus Header 1.2.0"
+          caption="Expected version output: Argus Header 1.3.0"
         />
       </DocSection>
 

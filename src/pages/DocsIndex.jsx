@@ -43,7 +43,7 @@ const DOC_CARDS = [
     index: '03',
     title: 'CLI reference',
     description:
-      'Every flag, default, exit code and report format in the published 1.2.0 command line.',
+      'Every flag, default, exit code and report format in the published 1.3.0 command line.',
     to: '/docs/cli-reference',
     icon: 'code',
     meta: 'Options and commands',
@@ -73,7 +73,7 @@ const DOC_CARDS = [
       'What shipped on PyPI, what changed in each release and how to upgrade.',
     to: '/changelog',
     icon: 'layers',
-    meta: 'v0.5.0 → v1.2.0',
+    meta: 'v0.5.0 → v1.3.0',
   },
 ]
 

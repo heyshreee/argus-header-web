@@ -1,3 +1,5 @@
+import DashboardDemo from '../components/DashboardDemo'
+import demo from '../data/dashboard-demo.json'
 import { Link } from 'react-router-dom'
 import CommandButton from '../components/CommandButton'
 import CopyButton from '../components/CopyButton'
@@ -20,25 +22,23 @@ const ASCII = ` █████╗ ██████╗  ██████╗ 
 ██║  ██║██║  ██║╚██████╔╝╚██████╔╝███████║    ╚██████╗███████╗██║
 ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚══════╝     ╚═════╝╚══════╝╚═╝`
 
+const { after: sample } = demo
 const HERO_LINES = [
-  { tone: 'prompt', text: '$ argus-header https://example.com --score' },
+  { tone: 'prompt', text: `$ ${FIRST_SCAN_COMMAND} --score` },
   { tone: 'blank', text: '' },
-  { tone: 'heading', text: 'ARGUS-HEADER v0.8.0' },
-  { tone: 'muted', text: 'DEEP SECURITY ANALYSIS' },
+  { tone: 'heading', text: `ARGUS-HEADER v${sample.tool.version}` },
+  { tone: 'text', text: `Target:   ${sample.scan.target}` },
+  { tone: 'text', text: `Status:   ${sample.scan.status} OK · Headers found: ${Object.keys(sample.headers).length}` },
   { tone: 'blank', text: '' },
-  { tone: 'text', text: 'Target:   https://example.com' },
-  { tone: 'text', text: 'Status:   200 OK · Headers found: 12' },
+  ...sample.findings.map(({ severity, id, title }) => ({
+    tone: severity.toLowerCase(),
+    text: `${severity.padEnd(9)}${id.padEnd(18)}${title}`,
+  })),
   { tone: 'blank', text: '' },
-  { tone: 'high', text: 'HIGH     ARGUS-CSP-001    Missing Content Security Policy' },
-  { tone: 'high', text: 'HIGH     ARGUS-HSTS-001   Missing Strict-Transport-Security' },
-  { tone: 'medium', text: 'MEDIUM   ARGUS-XFO-001    Missing X-Frame-Options' },
-  { tone: 'medium', text: 'MEDIUM   ARGUS-XCTO-001   Missing X-Content-Type-Options' },
-  { tone: 'low', text: 'LOW      ARGUS-CACHE-001  Missing Cache-Control header' },
-  { tone: 'muted', text: '… 6 more findings' },
-  { tone: 'blank', text: '' },
-  { tone: 'heading', text: 'SCORE 71/100  [C]  RISK HIGH' },
-  { tone: 'text', text: 'Content 16/25 · Transport 13/20 · Browser 15/25' },
-  { tone: 'text', text: 'Isolation 12/15 · Cookies 15/15' },
+  { tone: 'heading', text: `SCORE ${sample.score.value}/100  [${sample.score.grade}]  RISK ${sample.score.risk_level}` },
+  ...Object.entries(sample.score.categories).map(([label, score]) => ({
+    tone: 'text', text: `${label.padEnd(12)} ${score}/${sample.score.weights[label]}`,
+  })),
 ]
 
 const WORKFLOW_ROWS = [
@@ -105,6 +105,9 @@ export default function Home() {
             {PRODUCT.versionLabel} · Review saved reports locally →
           </Link>
 
+          <div>
+            <Link className="text-link" to="/#dashboard-demo">Try the dashboard demo ↓</Link>
+          </div>
           <div className="hero__terminal" id="sample">
             <Terminal
               lines={HERO_LINES}
@@ -112,12 +115,12 @@ export default function Home() {
               badge="SAMPLE OUTPUT"
               copyValue={`${FIRST_SCAN_COMMAND} --score`}
               stats={[
-                { value: '71/100', label: 'score' },
-                { value: 'C', label: 'grade' },
-                { value: '11', label: 'findings' },
-                { value: PRODUCT.versionLabel, label: 'release' },
+                { value: `${sample.score.value}/100`, label: 'score' },
+                { value: sample.score.grade, label: 'grade' },
+                { value: sample.findings.length, label: 'findings' },
+                { value: `v${sample.tool.version}`, label: 'release' },
               ]}
-              note="Condensed from a real v0.8.0 scan of example.com, the IANA-reserved documentation domain. Formatting condensed; not a live scan of this site."
+              note="Illustrative output from the current demo report. The response headers are simulated."
               showSweep
             />
           </div>
@@ -127,6 +130,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <DashboardDemo />
 
       <section className="home-section" id="features" aria-labelledby="features-title">
         <div className="home-section__inner">

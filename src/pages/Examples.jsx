@@ -36,7 +36,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Argus Header
-        run: python -m pip install argus-header==1.2.0
+        run: python -m pip install argus-header==1.3.0
 
       - name: Scan an authorized staging target
         env:
@@ -63,7 +63,7 @@ steps:
     with:
       python-version: "3.12"
 
-  - run: python -m pip install argus-header==1.2.0
+  - run: python -m pip install argus-header==1.3.0
 
   - name: Write SARIF
     env:
@@ -83,7 +83,7 @@ export default function Examples() {
       <DocHeader
         eyebrow="Guides · recipes"
         title="Examples"
-        lead="Copy-ready commands for the published 1.2.0 CLI. Every example uses an authorized target placeholder; replace it with a system you own or have permission to assess."
+        lead="Copy-ready commands for the published 1.3.0 CLI. Every example uses an authorized target placeholder; replace it with a system you own or have permission to assess."
       />
 
       <DocTOC items={TOC} />
@@ -168,8 +168,12 @@ argus-header --web`} language="bash" filename="start locally" />
           <li>Choose <strong>Open report</strong> and select a successful JSON scan or batch up to 5 MiB per file. Pick a target to see its recorded score.</li>
           <li>Filter by severity and category or search for a rule ID or title. Totals and exports still include every finding.</li>
           <li>Choose <strong>Compare reports</strong> and select baseline and current files. Review score changes, new and resolved findings, and added or removed targets.</li>
+          <li>Set optional severity and score-drop limits, then choose <strong>Compare</strong>.
+            Select a target in the batch overview to review changed settings and CI violations.
+            Use <strong>Copy command</strong> and replace both placeholder paths.</li>
           <li>Select <strong>Download comparison</strong> for the complete JSON result.</li>
         </ol>
+        <Link className="text-link" to="/#dashboard-demo">Try the dashboard with sample reports →</Link>
         <Callout tone="info" title="Keep reports on your computer">
           Saved reports stay in memory. Opening them makes no requests to recorded targets.
           Choose <strong>Clear</strong> to reset the session or press Ctrl+C in the terminal to stop the server.

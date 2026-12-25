@@ -9,6 +9,13 @@ function release(version, summary, { added = [], changed = [], fixed = [] }) {
 }
 
 export const RELEASES = [
+  release('1.3.0', 'Review comparison context and preview CI results in the local dashboard.', {
+    added: [
+      'See which recorded methods, tool versions or rule settings changed, matched or were unavailable.',
+      'Select a target in the batch overview to inspect its score change and findings.',
+      'Preview severity and score limits, copy the equivalent command and download the policy and violations.',
+    ],
+  }),
   release('1.2.0', 'Review saved reports in the local dashboard and check configuration before a scan.', {
     added: [
       'Open a single JSON report or a batch. Filter by severity, category, rule ID or title while keeping the original totals.',

@@ -191,8 +191,8 @@ export default function About() {
                 <span>December 2026</span>
                 <strong>Local report review</strong>
                 <p>
-                  Releases 0.9.0 through 1.2.0 added reliable batch exports,
-                  transport details, comparison gates and a local dashboard for saved reports.
+                  Releases 0.9.0 through 1.3.0 added reliable batch exports,
+                  transport details, a local dashboard for saved reports and CI previews for batch comparisons.
                 </p>
               </div>
             </div>

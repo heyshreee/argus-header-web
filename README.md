@@ -17,7 +17,7 @@ A statically prerendered React single-page application that documents the Argus 
 
 Design goals that shape the codebase:
 
-- **Accurate.** Every CLI flag, default, rule ID, score weight and report field on the site is transcribed from the upstream `1.2.0` source, not paraphrased from marketing copy.
+- **Accurate.** Every CLI flag, default, rule ID, score weight and report field on the site is transcribed from the upstream `1.3.0` source, not paraphrased from marketing copy.
 - **Honest about limitations.** Where a flag does less than its name implies, or a check cannot prove what it appears to prove, the site says so explicitly.
 - **Static.** No server, no database, no API keys, no secrets. The build output is a folder of HTML files that any static host can serve.
 - **Accessible.** Semantic landmarks, one `h1` per page, visible focus, a working skip link and `prefers-reduced-motion` support, all verified by axe-core in CI.
@@ -177,14 +177,18 @@ public/                    favicon, app icons, OG image, manifest, robots.txt
 
 ---
 
+## Dashboard demo
+
+The homepage uses simulated HTTP responses. To update the demo, install the matching Python release in a virtual environment and run `python scripts/generate-dashboard-demo.py`. The generator replaces the HTTP fetch with a fixture and calculates reports and CI presets using the package. Run `npm run build` and `npm run qa` to check the result.
+
 ## Content accuracy
 
 The site is documentation for a specific published version. These are the facts it is built on:
 
-- **Current stable release** is [v1.2.0](https://pypi.org/project/argus-header/1.2.0/), published 25 December 2026. Check the [tagged release notes](https://github.com/heyshreee/argus-header/blob/v1.2.0/CHANGELOG.md) when updating the timeline.
+- **Current stable release** is [v1.3.0](https://pypi.org/project/argus-header/1.3.0/), published 25 December 2026. Check the [tagged release notes](https://github.com/heyshreee/argus-header/blob/v1.3.0/CHANGELOG.md) when updating the timeline.
 - **Sample report:** a real scan of `example.com` with the published `v0.8.0` package, captured on 20 October 2026. Header values change over time, so the site presents it as a captured sample, not a live result.
-- **CLI behavior** follows the [tagged CLI](https://github.com/heyshreee/argus-header/blob/v1.2.0/src/argus_header/cli.py). Saved report review runs locally. The public site never receives report files.
-- **Rule catalogue** covers the [upstream analyzers](https://github.com/heyshreee/argus-header/tree/v1.2.0/src/argus_header/analyzers).
+- **CLI behavior** follows the [tagged CLI](https://github.com/heyshreee/argus-header/blob/v1.3.0/src/argus_header/cli.py). Saved report review runs locally. The public site never receives report files.
+- **Rule catalogue** covers the [upstream analyzers](https://github.com/heyshreee/argus-header/tree/v1.3.0/src/argus_header/analyzers).
 - **Score categories:** `Content`, `Transport`, `Browser`, `Isolation` and `Cookies`. The two information-leakage rules land in different categories (`ARGUS-SERVER-001` under Content, `ARGUS-SERVER-002` under Browser) because the classifier matches on substrings of the finding title.
 - **Configuration files** are looked up in this order: `.argus.yml`, `.argus.yaml`, `.argus.json`.
 - **Links:** only the GitHub repository, PyPI package, releases, issues, license and security policy are linked externally.

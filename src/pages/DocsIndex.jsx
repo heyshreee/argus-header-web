@@ -43,10 +43,10 @@ const DOC_CARDS = [
     index: '03',
     title: 'CLI reference',
     description:
-      'Every flag, default, exit code and report format in the published 0.8.0 command line.',
+      'Every flag, default, exit code and report format in the published 1.2.0 command line.',
     to: '/docs/cli-reference',
     icon: 'code',
-    meta: '18 options and commands',
+    meta: 'Options and commands',
   },
   {
     index: '04',
@@ -70,10 +70,10 @@ const DOC_CARDS = [
     index: '06',
     title: 'Changelog',
     description:
-      'What shipped on PyPI, what changed in each release, and what is planned next.',
+      'What shipped on PyPI, what changed in each release and how to upgrade.',
     to: '/changelog',
     icon: 'layers',
-    meta: 'v0.5.0 → v0.8.0',
+    meta: 'v0.5.0 → v1.2.0',
   },
 ]
 
@@ -114,7 +114,7 @@ export default function DocsIndex() {
         </div>
         <div>
           <span className="data-label">Dependencies</span>
-          <strong>requests · rich · pyyaml</strong>
+          <strong>HTTPX · rich · pyyaml</strong>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ export default function DocsIndex() {
             {
               index: '02',
               title: 'Fetch one response',
-              body: 'requests.Session follows redirects by default, applies a per-request timeout and retries transient 429/5xx responses up to three times with backoff.',
+              body: 'HTTPX follows redirects by default, applies a per-request timeout and retries transient 429/5xx responses up to three times with backoff.',
             },
             {
               index: '03',
@@ -266,11 +266,8 @@ export default function DocsIndex() {
       <DocSection id="versions" title="Versions and releases" kicker="Versioning">
         <p>
           This documentation describes the published{' '}
-          <strong>{PRODUCT.versionLabel}</strong> package on PyPI. The upstream
-          roadmap lists <code>{PRODUCT.nextVersion}</code> as the next planned
-          release, but no branch declares that version and there is no v0.9.0
-          tag, GitHub release or PyPI publication. Features mentioned in the
-          roadmap are not documented here as available.
+          <strong>{PRODUCT.versionLabel}</strong> package on PyPI. Reports include
+          the negotiated HTTP version and available TLS and certificate details.
         </p>
         <div className="doc-inline-links">
           <ExternalLink href={LINKS.pypi} className="text-link">
@@ -283,10 +280,9 @@ export default function DocsIndex() {
             Changelog
           </Link>
         </div>
-        <Callout tone="warning" title="Behavior notes are part of the docs">
-          A few 0.8.0 flags behave differently from what their names suggest.
-          The reference calls these out explicitly — notably <code>--score</code>,{' '}
-          <code>--verbose</code> and JSON output to stdout.
+        <Callout tone="info" title="Already have a JSON report?">
+          <Link className="text-link" to="/docs/examples#dashboard">Review reports locally</Link>
+          {' '}to filter findings or compare two batches offline.
         </Callout>
       </DocSection>
 
@@ -308,7 +304,7 @@ export default function DocsIndex() {
               <li>Browser rendering or JavaScript execution</li>
               <li>Crawling, authenticated sessions or asset discovery</li>
               <li>Active exploitation or proof-of-concept payloads</li>
-              <li>TLS certificates, HTTP/2 detection or full penetration testing</li>
+              <li>Exhaustive TLS audits or full penetration testing</li>
               <li>A guarantee that a site is secure</li>
             </ul>
           </div>

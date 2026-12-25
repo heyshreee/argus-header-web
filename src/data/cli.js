@@ -1,12 +1,4 @@
-/*
- * CLI facts verified against:
- * - `argus-header --help` from the published 0.8.0 wheel
- * - src/argus_header/cli.py, scanner.py, requester.py, models/configuration.py
- *
- * Anything labelled "current behavior" is a deliberate observation about the
- * v0.8.0 implementation, not a roadmap promise.
- */
-
+// Source: https://github.com/heyshreee/argus-header/tree/v1.2.0/src/argus_header
 export const USAGE = `argus-header [-h] [-v] [--method {GET,HEAD}] [--no-redirect]
              [--timeout TIMEOUT] [--config FILE] [--score]
              [--json [FILE]] [--sarif [FILE]] [--report FILE]
@@ -15,7 +7,10 @@ export const USAGE = `argus-header [-h] [-v] [--method {GET,HEAD}] [--no-redirec
              [--min-score MIN_SCORE]
              url [url ...]
 
-argus-header diff before.json after.json`
+argus-header --web [--port PORT] [--no-browser]
+argus-header check-config [FILE]
+argus-header diff before.json after.json [--json [FILE]]
+             [--fail-on-new LEVEL] [--max-score-drop N]`
 
 export const CLI_OPTIONS = [
   {
@@ -38,7 +33,7 @@ export const CLI_OPTIONS = [
     argument: '—',
     description: 'Print the installed package version and exit.',
     defaultValue: '—',
-    notes: 'Output format: "Argus Header 0.8.0". Note that -v is version, not verbose.',
+    notes: 'Argus Header 1.2.0. Use --verbose for details.',
   },
   {
     flag: '--method',
@@ -46,7 +41,7 @@ export const CLI_OPTIONS = [
     description: 'HTTP request method used for the probe.',
     defaultValue: 'GET',
     notes:
-      'A config file can set target.method. Note that in 0.8.0 a loaded config overrides this flag, not the other way round.',
+      'A config file can set target.method. An explicit flag takes precedence.',
   },
   {
     flag: '--no-redirect',
@@ -54,7 +49,7 @@ export const CLI_OPTIONS = [
     description: 'Do not follow HTTP redirects; inspect the redirect response itself.',
     defaultValue: 'redirects followed',
     notes:
-      'A config file can set target.redirects. Note that in 0.8.0 a loaded config overrides this flag, not the other way round.',
+      'A config file can set target.redirects. An explicit flag takes precedence.',
   },
   {
     flag: '--timeout',
@@ -62,7 +57,7 @@ export const CLI_OPTIONS = [
     description: 'Per-request timeout.',
     defaultValue: '10',
     notes:
-      'A config file can set target.timeout. Note that in 0.8.0 a loaded config overrides this flag, not the other way round.',
+      'A config file can set target.timeout. An explicit flag takes precedence.',
   },
   {
     flag: '--config',
@@ -76,9 +71,9 @@ export const CLI_OPTIONS = [
     flag: '--score',
     argument: '—',
     description:
-      'Accepted for compatibility. The v0.8.0 scan presentation prints the score breakdown on every scan.',
+      'Show category points and severity totals.',
     defaultValue: 'off',
-    notes: 'In v0.8.0 this flag does not change the terminal output.',
+    notes: 'The default score is compact.',
   },
   {
     flag: '--json',
@@ -87,7 +82,7 @@ export const CLI_OPTIONS = [
       'Write the canonical v0.8 JSON report. With no FILE, it prints JSON to stdout.',
     defaultValue: 'off',
     notes:
-      'The banner and human-readable summary also go to stdout. For pipelines, prefer --json report.json and read the file.',
+      'One object for a single target, one array for a batch on stdout.',
   },
   {
     flag: '--sarif',
@@ -96,7 +91,7 @@ export const CLI_OPTIONS = [
       'Write a SARIF 2.1.0 document for code-scanning integrations. With no FILE, it prints to stdout.',
     defaultValue: 'off',
     notes:
-      'The same stdout caveat as --json applies: the CLI banner and summary are not suppressed.',
+      'One document with a run per target. Only one format can use stdout.',
   },
   {
     flag: '--report',
@@ -131,10 +126,10 @@ export const CLI_OPTIONS = [
     flag: '--verbose',
     argument: '—',
     description:
-      'Accepted by the parser. The v0.8.0 deep-scan pipeline does not add a verbose report.',
+      'Include scan ID, timestamp, settings, final URL, duration, headers and totals.',
     defaultValue: 'off',
     notes:
-      'The legacy verbose renderer exists in the package, but v0.8.0 does not call it from the deep pipeline. Do not build automation around this flag.',
+      'Review headers for sensitive values before sharing output.',
   },
   {
     flag: '--fail-on',
@@ -143,7 +138,7 @@ export const CLI_OPTIONS = [
       'CI mode: exit 1 when a finding at the selected severity or worse exists.',
     defaultValue: 'none',
     notes:
-      'A config file policy can set the default. Built-in v0.8.0 checks emit HIGH/MEDIUM/LOW only, so --fail-on critical does not trigger on a normal scan.',
+      'Use none to disable severity checks. Score checks are independent.',
   },
   {
     flag: '--min-score',
@@ -154,45 +149,41 @@ export const CLI_OPTIONS = [
       'The parser leaves this option unset. When --fail-on or a config policy activates CI mode, the fallback threshold is 80; a loaded config policy also defaults to 80.',
   },
   {
+    flag: '--web',
+    argument: '[--port PORT] [--no-browser]',
+    description: 'Start the loopback-only dashboard for local report review.',
+    defaultValue: 'off',
+    notes: 'Use --no-browser to open the printed URL manually.',
+  },
+  {
+    flag: 'check-config',
+    argument: '[FILE]',
+    description: 'Validate configuration without making a request.',
+    defaultValue: 'auto-discover',
+    notes: 'Exits 0 for valid settings or 2 for a missing or invalid file.',
+  },
+  {
     flag: 'diff <before.json> <after.json>',
     argument: 'two JSON reports',
     description:
-      'Compare two previously saved v0.8 JSON reports and print score, fixed and new findings, and posture.',
+      'Compare saved JSON reports or batches offline. Export with --json [FILE].',
     defaultValue: '—',
-    notes: 'Must be the first argument. Both files are loaded as JSON reports.',
+    notes: 'Use --fail-on-new LEVEL or --max-score-drop N to gate regressions.',
   },
 ]
 
 export const CURRENT_BEHAVIOR_NOTES = [
   {
-    title: 'The score is always printed',
-    body:
-      '--score is accepted, but the v0.8.0 terminal presentation calls the score renderer unconditionally. It does not add or hide anything.',
+    title: 'Choose the level of detail',
+    body: 'Add --score for category points or --verbose for request details and response headers.',
   },
   {
-    title: '--verbose is a parser-only flag in v0.8.0',
-    body:
-      'The deep-scan CLI accepts --verbose but does not invoke the legacy 15-section verbose renderer. The website does not present a verbose transcript as working output.',
+    title: 'Choose a batch format',
+    body: 'Use --json without a filename for an array on stdout. With --json scan.json, a batch produces scan-1.json, scan-2.json and so on in input order.',
   },
   {
-    title: 'stdout JSON is mixed with human output',
-    body:
-      'When --json or --sarif is used without a filename, the CLI banner, scan summary and score panel are written to stdout as well. Automation should write a file and read that file.',
-  },
-  {
-    title: 'Multi-URL file exports overwrite each other',
-    body:
-      'Each report is rendered in sequence, and every target receives the same output filename. The last target wins. Run separate commands or separate output names for per-target files.',
-  },
-  {
-    title: 'A config file activates policy defaults',
-    body:
-      'Configuration policy defaults are fail_on=high and minimum_score=80. A config file with no policy block therefore still enables CI gating in v0.8.0.',
-  },
-  {
-    title: 'A config file overrides request flags in v0.8.0',
-    body:
-      'The upstream docstrings say CLI flags take precedence over a config file, but the 0.8.0 scan pipeline does the opposite: when a config file is loaded, its target.method, target.timeout and target.redirects values replace the ones resolved from the command line. With no config file present, the CLI flags work normally.',
+    title: 'Check configuration first',
+    body: 'Explicit flags override file settings. Run check-config to catch unknown fields, duplicate keys or invalid types before a scan.',
   },
   {
     title: 'The score is rule-set dependent',
@@ -240,7 +231,7 @@ export const CLI_EXAMPLES = [
     label: 'Score breakdown',
     command: 'argus-header https://example.com --score',
     description:
-      'Show the weighted category breakdown. In v0.8.0 the score panel is printed on every scan, so --score is accepted but does not alter the result.',
+      'Show the weighted category breakdown and severity totals alongside the score.',
     docs: '/docs/security-checks#scoring',
     output: {
       kind: 'terminal',

@@ -154,7 +154,7 @@ export const SEVERITY_DEFINITIONS = [
     level: 'CRITICAL',
     tone: 'critical',
     definition:
-      'Highest severity in the scoring and gate model. No built-in v0.8.0 analyzer currently emits CRITICAL; it remains available to config/policy inputs and the scoring engine.',
+      'Highest severity in the scoring and gate model. No built-in v1.2.0 analyzer currently emits CRITICAL; it remains available to config/policy inputs and the scoring engine.',
   },
   {
     level: 'HIGH',

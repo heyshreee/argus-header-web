@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { ExternalLink } from '../components/Links'
 import { Eyebrow } from '../components/DocBlocks'
-import { RELEASES, UNRELEASED } from '../data/changelog'
+import { RELEASES } from '../data/changelog'
 import { LINKS, PRODUCT } from '../data/site'
 
 function ReleaseList({ items }) {
@@ -54,14 +54,13 @@ export default function Changelog() {
         <Eyebrow>Project · release history</Eyebrow>
         <h1>Changelog</h1>
         <p className="page-hero__lead">
-          What shipped on PyPI, what changed in each tagged release, and what is
-          still in development. The current stable release is {PRODUCT.versionLabel}.
+          Explore changes in each published release. The current stable release is {PRODUCT.versionLabel}.
         </p>
         <div className="page-hero__meta">
           <span className="status-dot" aria-hidden="true" />
           <span>Latest stable {PRODUCT.versionLabel}</span>
           <span className="page-hero__divider" aria-hidden="true">/</span>
-          <span>5 published releases</span>
+          <span>{RELEASES.length} published releases</span>
         </div>
         <div className="page-hero__actions">
           <ExternalLink href={LINKS.releases} className="text-link">
@@ -89,8 +88,8 @@ export default function Changelog() {
                 <div>
                   <div className="release-card__version-row">
                     <h2>v{release.version}</h2>
-                    {release.status === 'Latest stable' ? (
-                      <span className="pill pill--accent">{release.status}</span>
+                    {index === 0 ? (
+                      <span className="pill pill--accent">Latest stable</span>
                     ) : (
                       <span className="pill">{release.status}</span>
                     )}
@@ -137,25 +136,6 @@ export default function Changelog() {
           </article>
         ))}
       </div>
-
-      <section className="unreleased-card" aria-labelledby="unreleased-title">
-        <div className="unreleased-card__head">
-          <span className="pill pill--warning">{UNRELEASED.status}</span>
-          <h2 id="unreleased-title">{UNRELEASED.version}</h2>
-          <p>{UNRELEASED.source}</p>
-        </div>
-        <div className="unreleased-card__body">
-          <div>
-            <h3>Roadmap items in the repository README</h3>
-            <ul className="release-changes">
-              {UNRELEASED.planned.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <p className="unreleased-card__note">{UNRELEASED.note}</p>
-        </div>
-      </section>
 
       <section className="changelog-footnote" aria-labelledby="changelog-footnote-title">
         <h2 id="changelog-footnote-title">How release dates are reported</h2>

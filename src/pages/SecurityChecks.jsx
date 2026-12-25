@@ -22,7 +22,7 @@ export default function SecurityChecks() {
       <DocHeader
         eyebrow="Reference · rule catalogue"
         title="Security checks"
-        lead="The nine configurable rule families in Argus Header 0.8.0, documented as implemented. Trigger conditions, severities, remediation examples and the limitations you should know before acting on a finding."
+        lead="The nine configurable rule families in Argus Header 1.2.0, documented as implemented. Trigger conditions, severities, remediation examples and the limitations you should know before acting on a finding."
       />
 
       <DocTOC items={TOC} />
@@ -121,7 +121,7 @@ export default function SecurityChecks() {
         <DocSubheading id="category-mapping">Category classification</DocSubheading>
         <div className="table-wrap">
           <table>
-            <caption>Category mapping used by the 0.8.0 score engine.</caption>
+            <caption>Category mapping used by the 1.2.0 score engine.</caption>
             <thead>
               <tr>
                 <th scope="col">Category</th>
@@ -162,7 +162,7 @@ export default function SecurityChecks() {
 
         <Callout tone="warning" title="The leakage rules land in different categories">
           The two information-leakage rules score under different categories
-          because the 0.8.0 classifier matches on the rule ID and on
+          because the 1.2.0 classifier matches on the rule ID and on
           substrings of the finding title. <code>ARGUS-SERVER-002</code> matches
           on <code>&quot;frame&quot;</code> inside <code>&quot;framework&quot;</code>,
           so it is scored under Browser, while <code>ARGUS-SERVER-001</code>{' '}
@@ -187,7 +187,7 @@ export default function SecurityChecks() {
 
       <DocSection id="severity" title="Severity levels" kicker="Triage">
         <p>
-          Built-in 0.8.0 analyzers emit HIGH, MEDIUM and LOW. CRITICAL exists in
+          Built-in 1.2.0 analyzers emit HIGH, MEDIUM and LOW. CRITICAL exists in
           the scoring and CI gate model but is not produced by any built-in
           check.
         </p>
@@ -292,8 +292,8 @@ export default function SecurityChecks() {
             whether a policy breaks or protects a specific application flow.
           </li>
           <li>
-            No active tests are performed: no injection, no CORS origin
-            reflection probe, no certificate inspection and no HTTP/2 detection.
+            Argus reports HTTP version, TLS session and certificate validity when available.
+            It does not test origin reflection or perform a comprehensive TLS audit.
           </li>
           <li>
             Built-in checks have no CRITICAL findings. Do not infer that a clean

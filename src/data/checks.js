@@ -1,5 +1,5 @@
 /*
- * The rule catalogue below is transcribed from the v0.8.0 source:
+ * The rule catalogue below is transcribed from the v1.2.0 source:
  * src/argus_header/analyzers/*.py and src/argus_header/engine/rules.py.
  *
  * Severity values are the ones each analyzer actually assigns. Where the
@@ -145,10 +145,10 @@ export const CHECK_FAMILIES = [
       },
     ],
     remediation:
-      'Serve HTTPS only, then add HSTS with a max-age of at least 15552000 seconds. Add includeSubDomains once every subdomain is HTTPS-ready. Preload is a separate commitment and is not evaluated by v0.8.0.',
+      'Serve HTTPS only, then add HSTS with a max-age of at least 15552000 seconds. Add includeSubDomains once every subdomain is HTTPS-ready. Preload is a separate commitment and is not evaluated by v1.2.0.',
     example: 'Strict-Transport-Security: max-age=63072000; includeSubDomains',
     limitations:
-      'HSTS is only meaningful on HTTPS responses. The preload directive is not checked in v0.8.0, and a header on one response does not prove every host or subdomain sends it. Certificate and TLS configuration are out of scope.',
+      'HSTS is only meaningful on HTTPS responses. The preload directive is not checked in v1.2.0, and a header on one response does not prove every host or subdomain sends it. Transport details are reported separately.',
   },
   {
     id: 'xfo',
@@ -169,7 +169,7 @@ export const CHECK_FAMILIES = [
       'Set X-Frame-Options: DENY or SAMEORIGIN, or use CSP frame-ancestors. Use only one approach deliberately; frame-ancestors supersedes X-Frame-Options in modern browsers.',
     example: 'X-Frame-Options: DENY',
     limitations:
-      'In v0.8.0 the check is suppressed by the presence of any CSP header, not specifically by frame-ancestors. Inspect the CSP separately when the two mechanisms are combined.',
+      'In v1.2.0 the check is suppressed by the presence of any CSP header, not specifically by frame-ancestors. Inspect the CSP separately when the two mechanisms are combined.',
   },
   {
     id: 'xcto',
@@ -226,13 +226,33 @@ export const CHECK_FAMILIES = [
         severity: 'LOW',
         trigger: 'Access-Control-Max-Age is numeric and greater than 600 seconds.',
       },
+      {
+        id: 'ARGUS-CORS-007',
+        severity: 'LOW',
+        trigger: 'The credentials directive is present with a value other than case-sensitive true.',
+      },
+      {
+        id: 'ARGUS-CORS-008',
+        severity: 'LOW',
+        trigger: 'Allow-Origin contains a list, path or malformed origin.',
+      },
+      {
+        id: 'ARGUS-CORS-009',
+        severity: 'LOW',
+        trigger: 'A wildcard in allowed methods, allowed headers or exposed headers becomes literal with credentials.',
+      },
+      {
+        id: 'ARGUS-CORS-010',
+        severity: 'LOW',
+        trigger: 'Expose-Headers lists a cookie response header that browsers filter out.',
+      },
     ],
     remediation:
       'Use an explicit allowlist of trusted origins. Never combine a wildcard origin with credentials. Avoid TRACE/CONNECT in cross-origin method lists and keep preflight caching modest.',
     example:
       'Access-Control-Allow-Origin: https://app.example.com\nVary: Origin',
     limitations:
-      'This is a passive, single-response review. v0.8.0 does not send a custom Origin header or perform a reflection probe, so it cannot prove that an explicit origin was reflected from the request. Absence of a CORS finding does not mean the deployment is safe.',
+      'This is a passive, single-response review. v1.2.0 does not send a custom Origin header or perform a reflection probe, so it cannot prove that an explicit origin was reflected from the request. Absence of a CORS finding does not mean the deployment is safe.',
   },
   {
     id: 'cache',
@@ -263,7 +283,7 @@ export const CHECK_FAMILIES = [
       'Choose a policy for the content: use no-store for sensitive responses and an explicit max-age policy for public, cacheable assets. Do not apply one directive set to every route.',
     example: 'Cache-Control: no-store',
     limitations:
-      'Cache policy is context-dependent. v0.8.0 cannot know whether a response contains sensitive data, so a missing no-store is a prompt for review rather than proof of a vulnerability. Pragma and Expires are not used to satisfy the check.',
+      'Cache policy is context-dependent. v1.2.0 cannot know whether a response contains sensitive data, so a missing no-store is a prompt for review rather than proof of a vulnerability. Pragma and Expires are not used to satisfy the check.',
   },
   {
     id: 'cookies',
@@ -363,7 +383,7 @@ export const CHECK_FAMILIES = [
     example:
       'Cross-Origin-Opener-Policy: same-origin\nCross-Origin-Resource-Policy: same-origin',
     limitations:
-      'These headers affect browser embedding and isolation boundaries; a missing header is not automatically a vulnerability for every application. v0.8.0 reviews header values but does not exercise the browser behavior.',
+      'These headers affect browser embedding and isolation boundaries; a missing header is not automatically a vulnerability for every application. v1.2.0 reviews header values but does not exercise the browser behavior.',
   },
   {
     id: 'referrer',

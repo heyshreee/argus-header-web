@@ -1,7 +1,7 @@
 {
   "name": "argus-header-web",
   "private": true,
-  "version": "0.8.0",
+  "version": "1.2.0",
   "description": "Website for Argus Header — the open-source HTTP security header analyzer.",
   "license": "MIT",
   "type": "module",

@@ -17,7 +17,7 @@ A statically prerendered React single-page application that documents the Argus 
 
 Design goals that shape the codebase:
 
-- **Accurate.** Every CLI flag, default, rule ID, score weight and report field on the site is transcribed from the upstream `0.8.0` source, not paraphrased from marketing copy.
+- **Accurate.** Every CLI flag, default, rule ID, score weight and report field on the site is transcribed from the upstream `1.2.0` source, not paraphrased from marketing copy.
 - **Honest about limitations.** Where a flag does less than its name implies, or a check cannot prove what it appears to prove, the site says so explicitly.
 - **Static.** No server, no database, no API keys, no secrets. The build output is a folder of HTML files that any static host can serve.
 - **Accessible.** Semantic landmarks, one `h1` per page, visible focus, a working skip link and `prefers-reduced-motion` support, all verified by axe-core in CI.
@@ -181,20 +181,11 @@ public/                    favicon, app icons, OG image, manifest, robots.txt
 
 The site is documentation for a specific published version. These are the facts it is built on:
 
-- **Current stable release:** `v0.8.0`, published to GitHub and PyPI on 20 September 2026. The upstream `CHANGELOG.md` dates the same entry 3 September 2026; the site shows both dates rather than silently picking one.
-- **Upstream source version:** `0.8.0` on **both** the `main` and `development` branches (`pyproject.toml` and `src/argus_header/__init__.py`). No branch declares a `0.9.0-dev` version string.
-- **`0.9.0` is a roadmap item only.** It appears in the upstream README, `docs/MVP.md` and `docs/DOCUMENTATION.md` as the next planned release (TLS inspection, certificate analysis, HTTP/2 detection, advanced CORS analysis). There is no `v0.9.0` tag, GitHub release or PyPI publication, so the site presents it as planned, never as available.
+- **Current stable release** is [v1.2.0](https://pypi.org/project/argus-header/1.2.0/), published 25 December 2026. Check the [tagged release notes](https://github.com/heyshreee/argus-header/blob/v1.2.0/CHANGELOG.md) when updating the timeline.
 - **Sample report:** a real scan of `example.com` with the published `v0.8.0` package, captured on 20 October 2026. Header values change over time, so the site presents it as a captured sample, not a live result.
-- **Documented CLI quirks.** The reference describes observed `v0.8.0` behaviour rather than the idealised flag names:
-  - `--score` is accepted, but the score panel is printed on every scan regardless.
-  - `--verbose` is parsed but never invoked by the `v0.8.0` deep-scan pipeline.
-  - `--json` and `--sarif` without a filename write to stdout *alongside* the banner and human-readable summary.
-  - Multi-URL runs render every target to the same output filename, so the last target wins.
-  - A configuration file activates CI gating, because the policy defaults are `fail_on: high` and `minimum_score: 80`.
-  - A configuration file also **overrides** `--method`, `--timeout` and `--no-redirect`. The upstream docstrings say the opposite, but the `v0.8.0` scan pipeline replaces the command-line values with the config values. Without a config file, those flags work normally.
-  - The score depends on the enabled rule set; a high score means the enabled checks found little.
-- **Rule catalogue:** all 48 emittable `ARGUS-*` rule IDs are documented, with the severity each analyzer assigns. The catalogue was diffed against the upstream analyzers — no rule is missing and no rule is invented.
-- **Score categories:** `Content`, `Transport`, `Browser`, `Isolation` and `Cookies`. The two information-leakage rules land in different categories (`ARGUS-SERVER-001` under Content, `ARGUS-SERVER-002` under Browser) because the `0.8.0` classifier matches on substrings of the finding title.
+- **CLI behavior** follows the [tagged CLI](https://github.com/heyshreee/argus-header/blob/v1.2.0/src/argus_header/cli.py). Saved report review runs locally. The public site never receives report files.
+- **Rule catalogue** covers the [upstream analyzers](https://github.com/heyshreee/argus-header/tree/v1.2.0/src/argus_header/analyzers).
+- **Score categories:** `Content`, `Transport`, `Browser`, `Isolation` and `Cookies`. The two information-leakage rules land in different categories (`ARGUS-SERVER-001` under Content, `ARGUS-SERVER-002` under Browser) because the classifier matches on substrings of the finding title.
 - **Configuration files** are looked up in this order: `.argus.yml`, `.argus.yaml`, `.argus.json`.
 - **Links:** only the GitHub repository, PyPI package, releases, issues, license and security policy are linked externally.
 - **No invented metrics or badges.** The site does not claim download counts, performance benchmarks, integrations or certifications. The one number it shows — the GitHub star count in the navigation — is fetched live from the GitHub API and never hardcoded.

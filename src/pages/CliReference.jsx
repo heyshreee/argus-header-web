@@ -25,7 +25,8 @@ const TOC = [
 
 const EXIT_CODES = [
   ['0', 'Success', 'Scan completed. A configured CI gate also passed. Running with no arguments prints help and exits 0.'],
-  ['1', 'Failure', 'A scan error, unexpected exception, failed CI gate, or failed diff file load.'],
+  ['1', 'Failure', 'A scan error, unexpected exception or failed gate.'],
+  ['2', 'Invalid input', 'Invalid configuration, invalid comparison or comparison output error.'],
   ['130', 'Interrupted', 'The scan was cancelled with Ctrl-C.'],
 ]
 
@@ -33,9 +34,9 @@ export default function CliReference() {
   return (
     <>
       <DocHeader
-        eyebrow="Reference · stable v0.8.0"
+        eyebrow="Reference · stable v1.2.0"
         title="CLI reference"
-        lead="The complete argus-header 0.8.0 command line: scan targets, control the request, write reports, load policy from YAML, gate a pipeline and compare two saved reports."
+        lead="The complete argus-header 1.2.0 command line: scan targets, control the request, write reports, load policy from YAML, gate a pipeline and compare two saved reports."
         actions={
           <ButtonLink to="/docs/examples" variant="secondary">
             Copyable examples
@@ -63,15 +64,13 @@ export default function CliReference() {
           filename="scheme-less target"
           caption="Equivalent to argus-header https://example.com."
         />
-        <Callout tone="info" title="This page documents observed 0.8.0 behavior">
-          Defaults and quirks below were verified against the published 0.8.0
-          wheel, not only against the help text. Where the implementation and
-          the help text differ, the implementation is documented and the
-          difference is called out.
+        <Callout tone="info" title="Local dashboard">
+          Run <code>argus-header --web</code> to open the dashboard.
+          See the <Link className="text-link" to="/docs/examples#dashboard">saved report guide</Link>.
         </Callout>
       </DocSection>
 
-      <DocSection id="options" title="Options" kicker="18 entries">
+      <DocSection id="options" title="Options" kicker={`${CLI_OPTIONS.length} entries`}>
         <div className="options-list">
           {CLI_OPTIONS.map((option) => (
             <article className="option-row" key={option.flag}>
@@ -94,11 +93,6 @@ export default function CliReference() {
       </DocSection>
 
       <DocSection id="behavior" title="Current behavior notes" kicker="Important">
-        <p>
-          These are deliberate observations about the 0.8.0 implementation.
-          They are not promises about future releases, and automation should not
-          depend on the surprising ones.
-        </p>
         <div className="behavior-list">
           {CURRENT_BEHAVIOR_NOTES.map((note, index) => (
             <article key={note.title}>
@@ -113,12 +107,6 @@ export default function CliReference() {
           ))}
         </div>
 
-        <Callout tone="warning" title="Prefer files over stdout">
-          When <code>--json</code> or <code>--sarif</code> is used without a
-          filename, the CLI still prints its banner, summary and score panel.
-          The result is not a pure machine-readable document. Use{' '}
-          <code>--json report.json</code> and parse the file.
-        </Callout>
       </DocSection>
 
       <DocSection id="ci" title="CI gates and exit codes" kicker="Automation">
@@ -128,7 +116,7 @@ export default function CliReference() {
         <ul className="doc-list doc-list--check">
           <li><code>--fail-on</code> is supplied;</li>
           <li><code>--min-score</code> is supplied;</li>
-          <li>a configuration file is loaded whose <code>policy.fail_on</code> is not <code>none</code>.</li>
+          <li>a loaded policy enables severity checks or explicitly sets a minimum score.</li>
         </ul>
         <p>
           Once active, the tool fails the process when the score is below the
@@ -180,7 +168,7 @@ export default function CliReference() {
             a build.
           </li>
           <li>
-            Built-in 0.8.0 analyzers do not emit <code>CRITICAL</code>; that
+            Built-in 1.2.0 analyzers do not emit <code>CRITICAL</code>; that
             severity exists in the scoring and gate machinery.
           </li>
         </ul>
@@ -197,7 +185,7 @@ export default function CliReference() {
             <h3>Human scan output</h3>
             <p>
               Scan summary, one panel per finding, and the Score 2.0 breakdown.
-              Always printed, regardless of <code>--score</code>.
+              Compact by default. Add <code>--score</code> for the breakdown.
             </p>
             <code>default</code>
           </article>
@@ -253,13 +241,12 @@ export default function CliReference() {
           code={JSON_SCHEMA_EXAMPLE}
           language="json"
           filename="report.json (excerpt)"
-          caption="Condensed from a real 0.8.0 report. The headers object and findings list are truncated here."
+          caption="Condensed from a historical 0.8.0 report. The headers object and findings list are truncated here."
         />
 
-        <Callout tone="warning" title="Batch exports use one filename">
-          With multiple URLs, each report is rendered in sequence to the same
-          output path. The last target overwrites the previous file. Run one
-          command per target when you need separate reports.
+        <Callout tone="info" title="Batch exports">
+          Files are numbered in input order. Omit the filename for one JSON
+          or SARIF document on stdout. Only one format can use stdout.
         </Callout>
       </DocSection>
 
@@ -274,7 +261,7 @@ export default function CliReference() {
           code={CONFIG_EXAMPLE}
           language="yaml"
           filename=".argus.yml"
-          caption="Rule keys use underscores. Only keys inside the rules block are read."
+          caption="Rule keys use underscores. Unknown fields fail validation."
         />
         <p>
           The <code>rules</code> block toggles whole rule families. Disabling a
@@ -290,27 +277,15 @@ export default function CliReference() {
           <li>
             <code>--min-score</code> overrides <code>policy.minimum_score</code>.
           </li>
-          <li>
-            A loaded config whose <code>policy.fail_on</code> is not{' '}
-            <code>none</code> activates CI mode even without a CLI gate flag.
-          </li>
         </ul>
-        <Callout tone="danger" title="A config file activates policy defaults">
-          A configuration file with no <code>policy</code> block still receives
-          the default policy values <code>fail_on: high</code> and{' '}
-          <code>minimum_score: 80</code>. In 0.8.0 that is enough to enable CI
-          gating. Add <code>policy.fail_on: none</code> if you want a config file
-          for request/rules settings without a gate.
-        </Callout>
-        <Callout tone="warning" title="A config file also overrides request flags">
-          The upstream docstrings say CLI flags take precedence over a config
-          file. The 0.8.0 scan pipeline does the opposite. When a config file
-          is loaded, its <code>target.method</code>, <code>target.timeout</code>{' '}
-          and <code>target.redirects</code> values replace the ones resolved
-          from the command line, so <code>--method</code>, <code>--timeout</code>{' '}
-          and <code>--no-redirect</code> are ignored. Without a config file,
-          those flags work as expected.
-        </Callout>
+        <p>
+          Explicit request flags take precedence. A loaded configuration defaults to
+          high severity and a minimum score of 80. Set <code>fail_on: none</code>
+          and omit the minimum to disable policy checks in the file.
+        </p>
+        <CodeBlock code="argus-header check-config .argus.yml" language="bash" filename="validate settings" />
+        <p>Without a path, check-config uses discovery. Missing files, duplicate keys,
+          unknown fields and invalid types return exit code 2 before any scan.</p>
       </DocSection>
 
       <DocSection id="diff" title="Report diff" kicker="Subcommand">
@@ -323,13 +298,14 @@ export default function CliReference() {
           code={`argus-header diff before.json after.json`}
           language="bash"
           filename="diff"
-          caption="Both inputs must be 0.8-style JSON reports. A successful comparison exits 0 even when findings changed."
+          caption="Without gates, a valid comparison exits 0 even when findings change."
         />
         <p>
-          Typical workflow: save a baseline report in the morning, save another
-          after a deployment, then diff the two files. Keep separate report
-          files for each target; a multi-URL export does not create per-target
-          files in 0.8.0.
+          Inputs can be individual reports or arrays. Targets match by exact <code>scan.target</code>.
+          Informational comparisons list added and removed targets. Gates require matching target sets.
+          Use <code>--fail-on-new</code> with low, medium, high or critical and
+          <code> --max-score-drop</code> with a per-target allowance from 0 to 100.
+          Add <code>--json</code> for stdout or <code>--json changes.json</code> for a file.
         </p>
         <ButtonLink to="/docs/examples#diff" variant="secondary">
           Diff workflow example
@@ -345,14 +321,14 @@ export default function CliReference() {
           </div>
           <div>
             <span className="data-label">User-Agent</span>
-            <strong><code>HeaderScan-Tool/1.0</code></strong>
+            <strong><code>Argus-Header</code></strong>
             <p>The CLI sends a fixed polite User-Agent.</p>
           </div>
           <div>
             <span className="data-label">Retries</span>
             <strong>3 retries</strong>
             <p>
-              urllib3 is configured with <code>total=3</code> retries and
+              HTTPX retries up to three times with
               backoff for 429, 500, 502, 503 and 504 responses.
             </p>
           </div>

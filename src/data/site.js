@@ -1,18 +1,6 @@
-/*
- * Canonical product facts.
- *
- * Sources verified on 20 Oct 2026:
- * - PyPI JSON API: argus-header 0.8.0, requires Python >=3.9, MIT
- * - GitHub releases: v0.5.0 … v0.8.0
- * - Repository pyproject.toml + CLI --help output
- * - Both the `main` and `development` branches declare 0.8.0
- *
- * The next planned release, 0.9.0, exists only as a roadmap entry in the
- * upstream README and docs. No branch declares a 0.9.0-dev version string and
- * no v0.9.0 tag, GitHub release or PyPI publication exists. The website
- * therefore presents 0.8.0 as the current stable release and 0.9.0 as
- * planned work that is not yet available.
- */
+import { RELEASES } from './changelog.js'
+
+const latest = RELEASES[0]
 
 const configuredUrl =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) ||
@@ -23,11 +11,9 @@ export const PRODUCT = {
   shortName: 'Argus',
   wordmark: 'ARGUS HEADER',
   packageName: 'argus-header',
-  version: '0.8.0',
-  versionLabel: 'v0.8.0',
-  nextVersion: '0.9.0',
-  nextVersionStatus: 'Planned — not released',
-  releaseDate: '20 September 2026',
+  version: latest.version,
+  versionLabel: `v${latest.version}`,
+  releaseDate: latest.published,
   python: 'Python 3.9+',
   license: 'MIT',
   author: 'Sriram',
@@ -70,7 +56,7 @@ export const LINKS = {
 
 export const INSTALL_COMMAND = `pip install ${PRODUCT.packageName}`
 export const VERIFY_COMMAND = 'argus-header --version'
-export const VERIFY_OUTPUT = 'Argus Header 0.8.0'
+export const VERIFY_OUTPUT = `Argus Header ${PRODUCT.version}`
 export const FIRST_SCAN_COMMAND = 'argus-header https://example.com'
 
 export const NAV_LINKS = [

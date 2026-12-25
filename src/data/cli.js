@@ -1,4 +1,4 @@
-// Source: https://github.com/heyshreee/argus-header/tree/v1.2.0/src/argus_header
+// Source: https://github.com/heyshreee/argus-header/tree/v1.3.0/src/argus_header
 export const USAGE = `argus-header [-h] [-v] [--method {GET,HEAD}] [--no-redirect]
              [--timeout TIMEOUT] [--config FILE] [--score]
              [--json [FILE]] [--sarif [FILE]] [--report FILE]
@@ -33,7 +33,7 @@ export const CLI_OPTIONS = [
     argument: '—',
     description: 'Print the installed package version and exit.',
     defaultValue: '—',
-    notes: 'Argus Header 1.2.0. Use --verbose for details.',
+    notes: 'Argus Header 1.3.0. Use --verbose for details.',
   },
   {
     flag: '--method',

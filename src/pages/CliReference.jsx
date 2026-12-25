@@ -34,9 +34,9 @@ export default function CliReference() {
   return (
     <>
       <DocHeader
-        eyebrow="Reference · stable v1.2.0"
+        eyebrow="Reference · stable v1.3.0"
         title="CLI reference"
-        lead="The complete argus-header 1.2.0 command line: scan targets, control the request, write reports, load policy from YAML, gate a pipeline and compare two saved reports."
+        lead="The complete argus-header 1.3.0 command line: scan targets, control the request, write reports, load policy from YAML, gate a pipeline and compare two saved reports."
         actions={
           <ButtonLink to="/docs/examples" variant="secondary">
             Copyable examples
@@ -168,7 +168,7 @@ export default function CliReference() {
             a build.
           </li>
           <li>
-            Built-in 1.2.0 analyzers do not emit <code>CRITICAL</code>; that
+            Built-in 1.3.0 analyzers do not emit <code>CRITICAL</code>; that
             severity exists in the scoring and gate machinery.
           </li>
         </ul>
@@ -306,6 +306,12 @@ export default function CliReference() {
           Use <code>--fail-on-new</code> with low, medium, high or critical and
           <code> --max-score-drop</code> with a per-target allowance from 0 to 100.
           Add <code>--json</code> for stdout or <code>--json changes.json</code> for a file.
+        </p>
+        <p>
+          Each matched target includes <code>context</code> for the method, tool version and
+          recorded rule settings. Missing values are marked unavailable. A change in rule
+          coverage can affect the score, but context alone never fails a gate.
+          The top-level <code>policy</code> contains the chosen limits or is null without gates.
         </p>
         <ButtonLink to="/docs/examples#diff" variant="secondary">
           Diff workflow example

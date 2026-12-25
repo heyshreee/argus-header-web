@@ -9,6 +9,7 @@
  * clipboard interactions, mobile navigation and WCAG rules with axe-core.
  */
 
+import { checkDashboardDemo } from './check-dashboard-demo.mjs'
 import { RELEASES } from '../src/data/changelog.js'
 import { PRODUCT } from '../src/data/site.js'
 import { chromium } from 'playwright'
@@ -354,6 +355,8 @@ async function browserChecks(baseUrl) {
     assert(position !== null, 'features section is missing')
     assert(position >= 0 && position < 220, `features section is at ${position}px`)
   })
+
+  await check('dashboard demo filters and full comparison export', () => checkDashboardDemo(page, baseUrl))
 
   await check('skip link moves focus to main', async () => {
     await page.goto(`${baseUrl}/`, { waitUntil: 'load' })

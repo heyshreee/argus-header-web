@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { PRODUCT } from '../src/data/site.js'
+
+export async function checkDashboardDemo(page, baseUrl) {
+  await page.goto(baseUrl)
+  await page.getByRole('link', { name: /Try the dashboard demo/ }).click()
+  const demo = page.locator('#dashboard-demo')
+  const status = demo.getByRole('status', { name: 'Visible rows' })
+  const metrics = demo.locator('dl')
+  const search = demo.getByRole('searchbox')
+  const press = name => demo.getByRole('button', { name, exact: true }).click()
+  assert.ok((await demo.innerText()).includes(PRODUCT.versionLabel))
+  assert.ok((await page.locator('#sample').innerText()).includes(PRODUCT.versionLabel))
+  const original = await metrics.innerText()
+  await demo.getByLabel('Sample severity').selectOption('MEDIUM')
+  await demo.getByLabel('Sample category').selectOption('CORS')
+  await search.fill('cors-001')
+  assert.equal(await status.innerText(), '1 of 6 findings')
+  await demo.locator('summary').first().press('Enter')
+  assert.ok(await demo.locator('details[open] p').isVisible())
+  await search.fill('no match')
+  assert.ok(await demo.getByText('No findings match these filters.').isVisible())
+  assert.equal(await metrics.innerText(), original)
+  await press('Reset filters')
+  assert.equal(await status.innerText(), '6 of 6 findings')
+  await press('Baseline')
+  assert.match(await metrics.innerText(), /79\/100/)
+  await press('Compare reports')
+  assert.match(await metrics.innerText(), /\+3/)
+  const policy = demo.getByLabel('CI preview')
+  await policy.selectOption('0')
+  assert.ok(await demo.getByText('CI passed', { exact: true }).isVisible())
+  await policy.selectOption('1')
+  assert.ok(await demo.getByText('CI failed', { exact: true }).isVisible())
+  await demo.getByRole('button', { name: /example.org/ }).press('Enter')
+  assert.match(await metrics.innerText(), /-7/)
+  assert.match(await demo.locator('.review-demo__context').innerText(), /HEAD → GET/)
+  assert.match(await demo.locator('.review-demo__context').innerText(), /csp off → on/)
+  await demo.getByRole('button', { name: /example.com/ }).click()
+  await press('Copy command')
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()),
+    'argus-header diff before.json after.json --fail-on-new high --max-score-drop 5')
+  await search.fill('cors')
+  assert.equal(await status.innerText(), '1 of 4 changes')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    demo.getByRole('link', { name: /Download comparison/ }).click(),
+  ])
+  const result = JSON.parse(await readFile(await download.path(), 'utf8'))
+  assert.equal(result.passed, false)
+  assert.equal(result.policy.max_score_drop, 5)
+  assert.equal(result.comparisons.length, 2)
+  assert.equal(result.comparisons[1].violations.length, 2)
+  const [diff] = result.comparisons
+  assert.equal(diff.new.length, 2)
+  assert.equal(diff.fixed.length, 2)
+  assert.equal(diff.score_delta, 3)
+  await press('Current report')
+  assert.equal(await metrics.innerText(), original)
+}

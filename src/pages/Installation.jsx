@@ -27,7 +27,7 @@ export default function Installation() {
       <DocHeader
         eyebrow="Getting started · 01"
         title="Installation"
-        lead="Argus Header is a standard Python package. Install it from PyPI, verify the console command, and run the CLI from any directory. The published stable release is 1.2.0."
+        lead="Argus Header is a standard Python package. Install it from PyPI, verify the console command, and run the CLI from any directory. The published stable release is 1.3.0."
       />
 
       <DocTOC items={TOC} />
@@ -161,7 +161,7 @@ export default function Installation() {
           caption={`Expected output: ${VERIFY_OUTPUT}`}
         />
         <p>
-          This prints <code>Argus Header 1.2.0</code> for the current stable
+          This prints <code>Argus Header 1.3.0</code> for the current stable
           release. The short flag <code>-v</code> is the version flag, not a
           verbose mode.
         </p>

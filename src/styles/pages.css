@@ -708,9 +708,11 @@
   }
 }
 
-.about-hero__mark svg {
-  inline-size: 190px;
-  block-size: 190px;
+.about-hero__mark svg,
+.about-hero__logo {
+  inline-size: 240px;
+  block-size: auto;
+  display: block;
 }
 
 .about-hero__mark > span {
